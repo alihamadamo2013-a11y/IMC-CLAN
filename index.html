@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>clan IMC | بوابة كلان ببجي موبايل</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg-dark: #06030a;
+        --card-bg: #10091c;
+        --neon-purple: #9d00ff;
+        --neon-bright: #c84bff;
+        --silver: #d4d4d8;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: var(--bg-dark);
+        color: #ffffff;
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(157, 0, 255, 0.22) 0%,
+            transparent 60%
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.015) 0px,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 1px,
+            transparent 8px
+          );
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .neon-border {
+        border: 1px solid rgba(157, 0, 255, 0.5);
+        box-shadow: 0 0 18px rgba(157, 0, 255, 0.25);
+      }
+
+      .silver-text {
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #a1a1aa 50%,
+          #e4e4e7 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 8px rgba(157, 0, 255, 0.8));
+      }
+
+      .btn-neon {
+        background: linear-gradient(135deg, #7e00cc, #b829ff);
+        box-shadow: 0 0 15px rgba(157, 0, 255, 0.5);
+        transition: all 0.25s ease;
+      }
+
+      .btn-neon:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 25px rgba(200, 75, 255, 0.85);
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #090512;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #7e00cc;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body class="selection:bg-purple-600 selection:text-white">
+    <!-- ================= شاشة تسجيل الدخول ================= -->
+    <div
+      id="auth-screen"
+      class="min-h-screen flex items-center justify-center p-4"
+    >
+      <div
+        class="w-full max-w-md bg-[#10091c]/95 backdrop-blur-md rounded-2xl p-6 sm:p-8 neon-border text-center"
+      >
+        <div class="flex flex-col items-center mb-6">
+          <div
+            class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center mb-2"
+          >
+            <svg
+              viewBox="0 0 100 100"
+              class="w-full h-full drop-shadow-[0_0_15px_rgba(184,41,255,0.9)]"
+            >
+              <defs>
+                <linearGradient
+                  id="imcGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#e082ff" />
+                  <stop offset="50%" stop-color="#9d00ff" />
+                  <stop offset="100%" stop-color="#4c0080" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M15 40 Q50 10 85 40"
+                fill="none"
+                stroke="url(#imcGrad)"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M28 55 Q50 35 72 55"
+                fill="none"
+                stroke="url(#imcGrad)"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+              <circle cx="50" cy="72" r="7" fill="url(#imcGrad)" />
+              <line
+                x1="20"
+                y1="20"
+                x2="80"
+                y2="80"
+                stroke="#06030a"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+              <line
+                x1="20"
+                y1="20"
+                x2="80"
+                y2="80"
+                stroke="url(#imcGrad)"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <h1
+            class="text-3xl sm:text-4xl font-black tracking-widest silver-text"
+          >
+            clan IMC
+          </h1>
+          <p class="text-purple-300 text-xs sm:text-sm mt-1">
+            البوابة الرسمية لأعضاء كلان ببجي موبايل
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-2 gap-2 bg-[#07040d] p-1.5 rounded-xl mb-6 border border-purple-900/50"
+        >
+          <button
+            id="tab-player"
+            onclick="switchAuthTab('player')"
+            class="py-2 rounded-lg font-bold text-xs sm:text-sm bg-purple-700 text-white transition"
+          >
+            <i class="fa-solid fa-gamepad ml-1"></i> دخول اللاعبين
+          </button>
+          <button
+            id="tab-admin"
+            onclick="switchAuthTab('admin')"
+            class="py-2 rounded-lg font-bold text-xs sm:text-sm text-gray-400 hover:text-white transition"
+          >
+            <i class="fa-solid fa-crown ml-1 text-yellow-400"></i> دخول الأدمن
+          </button>
+        </div>
+
+        <!-- نموذج دخول اللاعبين عبر Gmail + اسم اللاعب + كلمة السر -->
+        <form
+          id="player-login-form"
+          onsubmit="handlePlayerLogin(event)"
+          class="space-y-4 text-right"
+        >
+          <div>
+            <label class="block text-xs text-purple-300 mb-1"
+              >اسم اللاعب في ببجي (PUBG Name)</label
+            >
+            <input
+              type="text"
+              id="player-name"
+              required
+              placeholder="مثال: IMC丨Sniper"
+              class="w-full bg-[#07040d] border border-purple-800/70 rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-purple-400"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs text-purple-300 mb-1"
+              >حساب Gmail الخاص باللاعب (إجباري)</label
+            >
+            <div
+              class="flex items-center justify-between bg-[#07040d] border border-purple-800/70 rounded-xl px-3 py-2.5"
+            >
+              <span
+                id="player-gmail-status"
+                class="text-xs text-gray-400 truncate"
+                >لم يتم ربط Gmail بعد</span
+              >
+              <button
+                type="button"
+                onclick="connectPlayerGmail()"
+                class="bg-white text-gray-900 hover:bg-gray-100 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 transition"
+              >
+                <img
+                  src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                  class="w-4 h-4"
+                  alt="Google"
+                />
+                ربط Gmail
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-purple-300 mb-1"
+              >كلمة سر الكلان (إجبارية)</label
+            >
+            <input
+              type="password"
+              id="clan-password"
+              required
+              placeholder="أدخل كود الكلان السري"
+              class="w-full bg-[#07040d] border border-purple-800/70 rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-purple-400"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full btn-neon py-3 rounded-xl font-bold text-white text-base sm:text-lg"
+          >
+            دخول إلى الكلان <i class="fa-solid fa-right-to-bracket mr-1"></i>
+          </button>
+        </form>
+
+        <!-- نموذج دخول الأدمن بالجيميل -->
+        <div id="admin-login-box" class="hidden space-y-4">
+          <div
+            class="bg-purple-950/40 border border-purple-700/50 rounded-xl p-4 text-xs sm:text-sm text-purple-200"
+          >
+            <i
+              class="fa-solid fa-shield-halved text-purple-400 text-xl mb-2 block"
+            ></i>
+            الدخول مخصص لمالك الكلان أو الأعضاء الذين تم منحهم صلاحية الأدمن عبر
+            بريدهم الإلكتروني.
+          </div>
+          <button
+            onclick="handleGoogleAdminLogin()"
+            class="w-full bg-white text-gray-900 hover:bg-gray-100 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 shadow-lg transition"
+          >
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              class="w-5 h-5"
+              alt="Google"
+            />
+            تسجيل الدخول عبر Gmail
+          </button>
+        </div>
+
+        <p
+          id="auth-error"
+          class="text-red-400 text-xs sm:text-sm mt-4 hidden font-semibold"
+        ></p>
+      </div>
+    </div>
+
+    <!-- ================= واجهة الموقع الرئيسية ================= -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+      <header
+        class="bg-[#0c0617]/95 backdrop-blur-md border-b border-purple-800/50 sticky top-0 z-40"
+      >
+        <div
+          class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3"
+        >
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-900/40 border border-purple-500 flex items-center justify-center shadow-[0_0_12px_rgba(157,0,255,0.6)]"
+            >
+              <i
+                class="fa-solid fa-wifi text-purple-400 text-sm sm:text-base"
+              ></i>
+            </div>
+            <div>
+              <h1
+                class="text-xl sm:text-2xl font-black silver-text leading-none"
+              >
+                clan IMC
+              </h1>
+              <span class="text-[10px] sm:text-[11px] text-purple-400"
+                >PUBG MOBILE ELITE CLAN</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button
+              id="btn-enable-notif"
+              onclick="requestNotifManually()"
+              title="تفعيل إشعارات الرسائل"
+              class="bg-purple-950/70 hover:bg-purple-800 text-purple-200 border border-purple-600/50 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-bell"></i>
+              <span class="hidden md:inline">الإشعارات</span>
+            </button>
+
+            <div class="text-left max-w-[130px] sm:max-w-none truncate">
+              <div class="flex items-center gap-1">
+                <span
+                  id="current-user-badge"
+                  class="hidden bg-gradient-to-r from-yellow-500 to-amber-600 text-black text-[10px] font-black px-1.5 py-0.5 rounded-full"
+                  >ADMIN</span
+                >
+                <span
+                  id="current-user-name"
+                  class="font-bold text-xs sm:text-sm text-white truncate"
+                ></span>
+              </div>
+              <span
+                id="current-user-sub"
+                class="text-[10px] sm:text-[11px] text-gray-400 block truncate"
+              ></span>
+            </div>
+
+            <button
+              onclick="logout()"
+              class="bg-red-950/60 hover:bg-red-800 text-red-200 border border-red-700/50 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold transition"
+            >
+              <i class="fa-solid fa-power-off"></i>
+              <span class="hidden sm:inline">خروج</span>
+            </button>
+          </div>
+        </div>
+
+        <nav
+          class="max-w-7xl mx-auto px-3 sm:px-4 flex gap-2 overflow-x-auto pb-2"
+        >
+          <button
+            onclick="showSection('public-chat')"
+            id="nav-public-chat"
+            class="nav-btn bg-purple-700 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-comments"></i> الشات العام
+            <span
+              id="badge-public-unread"
+              class="hidden bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded-full"
+              >جديد</span
+            >
+          </button>
+
+          <button
+            onclick="showSection('private-chat')"
+            id="nav-private-chat"
+            class="nav-btn bg-[#140b24] text-gray-300 hover:text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-user-secret"></i> الشات الخاص
+            <span
+              id="badge-private-total"
+              class="hidden bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full"
+              >0</span
+            >
+          </button>
+
+          <button
+            onclick="showSection('videos')"
+            id="nav-videos"
+            class="nav-btn bg-[#140b24] text-gray-300 hover:text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition"
+          >
+            <i class="fa-solid fa-circle-play ml-1"></i> قسم الفيديوهات
+          </button>
+
+          <button
+            onclick="showSection('admin-panel')"
+            id="nav-admin-panel"
+            class="hidden nav-btn bg-amber-600/20 border border-amber-500/60 text-amber-300 hover:bg-amber-600/30 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition"
+          >
+            <i class="fa-solid fa-crown ml-1"></i> لوحة تحكم الأدمن
+          </button>
+        </nav>
+      </header>
+
+      <div
+        class="bg-gradient-to-r from-purple-950 via-[#1d0936] to-purple-950 border-b border-purple-700/40 py-2 px-3 sm:px-4 text-center text-xs sm:text-sm"
+      >
+        <span
+          class="bg-purple-600 text-white text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded ml-2"
+          >إعلان الكلان</span
+        >
+        <span id="clan-announcement-text" class="text-purple-100 font-semibold"
+          >مرحباً بكم في الموقع الرسمي لكلان IMC! التجمع اليومي الساعة 9
+          مساءً.</span
+        >
+      </div>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4">
+        <!-- 1. قسم الشات العام -->
+        <section
+          id="section-public-chat"
+          class="grid grid-cols-1 lg:grid-cols-4 gap-4 min-h-[68vh] lg:h-[75vh]"
+        >
+          <div
+            class="bg-[#10091c] rounded-2xl p-3 sm:p-4 neon-border flex flex-col max-h-48 lg:max-h-none"
+          >
+            <h3
+              class="font-bold text-sm sm:text-base text-purple-300 border-b border-purple-900/60 pb-2 mb-2 sm:mb-3 flex items-center justify-between"
+            >
+              <span><i class="fa-solid fa-users ml-1"></i> أعضاء الكلان</span>
+              <span
+                id="members-count"
+                class="bg-purple-800 text-xs px-2 py-0.5 rounded-full"
+                >0</span
+              >
+            </h3>
+            <div
+              id="online-users-list"
+              class="flex-1 overflow-y-auto space-y-2"
+            ></div>
+          </div>
+
+          <div
+            class="lg:col-span-3 bg-[#10091c] rounded-2xl p-3 sm:p-4 neon-border flex flex-col h-[58vh] lg:h-full"
+          >
+            <div
+              class="border-b border-purple-900/60 pb-2 mb-3 flex justify-between items-center"
+            >
+              <h3 class="font-bold text-sm sm:text-base text-white">
+                <i class="fa-solid fa-globe text-purple-400 ml-1"></i> الشات
+                العام للكلان
+              </h3>
+              <span class="text-[11px] sm:text-xs text-gray-400"
+                >الرسائل تظهر لجميع أعضاء IMC</span
+              >
+            </div>
+
+            <div
+              id="public-messages"
+              class="flex-1 overflow-y-auto space-y-3 p-1 sm:p-2"
+            ></div>
+
+            <form onsubmit="sendPublicMessage(event)" class="mt-3 flex gap-2">
+              <input
+                type="text"
+                id="public-msg-input"
+                required
+                placeholder="اكتب رسالتك لأعضاء الكلان..."
+                class="flex-1 min-w-0 bg-[#07040d] border border-purple-800/70 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-purple-400"
+              />
+              <button
+                type="submit"
+                class="btn-neon px-4 sm:px-6 rounded-xl font-bold text-xs sm:text-sm text-white shrink-0"
+              >
+                إرسال <i class="fa-solid fa-paper-plane mr-1"></i>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. قسم الشات الخاص -->
+        <section
+          id="section-private-chat"
+          class="hidden grid-cols-1 lg:grid-cols-4 gap-4 min-h-[68vh] lg:h-[75vh]"
+        >
+          <div
+            class="bg-[#10091c] rounded-2xl p-3 sm:p-4 neon-border flex flex-col max-h-48 lg:max-h-none"
+          >
+            <h3
+              class="font-bold text-sm sm:text-base text-purple-300 border-b border-purple-900/60 pb-2 mb-2 sm:mb-3"
+            >
+              <i class="fa-solid fa-address-book ml-1"></i> اختر لاعباً لمراسلته
+            </h3>
+            <div
+              id="private-users-list"
+              class="flex-1 overflow-y-auto space-y-2"
+            ></div>
+          </div>
+
+          <div
+            class="lg:col-span-3 bg-[#10091c] rounded-2xl p-3 sm:p-4 neon-border flex flex-col h-[58vh] lg:h-full"
+          >
+            <div
+              class="border-b border-purple-900/60 pb-2 mb-3 flex items-center justify-between gap-2"
+            >
+              <h3
+                id="private-chat-header"
+                class="font-bold text-xs sm:text-sm text-purple-300 truncate"
+              >
+                اختر لاعباً من القائمة لبدء محادثة خاصة
+              </h3>
+              <span class="text-[11px] text-purple-400 shrink-0"
+                ><i class="fa-solid fa-lock ml-1"></i> محادثة خاصة</span
+              >
+            </div>
+
+            <div
+              id="private-messages"
+              class="flex-1 overflow-y-auto space-y-3 p-1 sm:p-2"
+            >
+              <div
+                class="h-full flex items-center justify-center text-gray-500 text-xs sm:text-sm"
+              >
+                لم يتم تحديد محادثة بعد
+              </div>
+            </div>
+
+            <form
+              id="private-msg-form"
+              onsubmit="sendPrivateMessage(event)"
+              class="mt-3 flex gap-2 hidden"
+            >
+              <input
+                type="text"
+                id="private-msg-input"
+                required
+                placeholder="اكتب رسالة خاصة..."
+                class="flex-1 min-w-0 bg-[#07040d] border border-purple-800/70 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-purple-400"
+              />
+              <button
+                type="submit"
+                class="btn-neon px-4 sm:px-6 rounded-xl font-bold text-xs sm:text-sm text-white shrink-0"
+              >
+                إرسال خاص
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. قسم الفيديوهات -->
+        <section id="section-videos" class="hidden space-y-4">
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 bg-[#10091c] p-4 rounded-2xl neon-border"
+          >
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-white">
+                <i class="fa-solid fa-film text-purple-400 ml-2"></i> لقطات
+                وفيديوهات clan IMC
+              </h2>
+              <p class="text-xs text-gray-400">
+                أقوى المواجهات والجلد لأبطال الكلان
+              </p>
+            </div>
+            <button
+              id="btn-open-add-video"
+              onclick="toggleAddVideoForm()"
+              class="hidden btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm font-bold"
+            >
+              <i class="fa-solid fa-plus ml-1"></i> نشر فيديو جديد
+            </button>
+          </div>
+
+          <div
+            id="add-video-box"
+            class="hidden bg-[#10091c] p-4 sm:p-5 rounded-2xl neon-border space-y-4"
+          >
+            <div
+              class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-900/60 pb-2"
+            >
+              <h3 class="font-bold text-sm sm:text-base text-purple-300">
+                <i class="fa-solid fa-photo-film ml-1"></i> نشر فيديو جديد في
+                القسم
+              </h3>
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  id="mode-gallery-btn"
+                  onclick="switchVideoMode('gallery')"
+                  class="bg-purple-700 text-white px-3 py-1 rounded-lg text-xs font-bold"
+                >
+                  <i class="fa-solid fa-mobile-screen ml-1"></i> من المعرض
+                </button>
+                <button
+                  type="button"
+                  id="mode-link-btn"
+                  onclick="switchVideoMode('link')"
+                  class="bg-[#07040d] text-gray-400 px-3 py-1 rounded-lg text-xs font-bold"
+                >
+                  <i class="fa-solid fa-link ml-1"></i> رابط يوتيوب
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="addNewVideo(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs text-purple-300 mb-1"
+                  >عنوان الفيديو</label
+                >
+                <input
+                  type="text"
+                  id="video-title"
+                  required
+                  placeholder="مثال: جلد سكوادات أرينغل - كلان IMC"
+                  class="w-full bg-[#07040d] border border-purple-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400"
+                />
+              </div>
+
+              <div id="video-gallery-input-box">
+                <label class="block text-xs text-purple-300 mb-1"
+                  >اختر الفيديو من المعرض</label
+                >
+                <label
+                  for="video-file-input"
+                  class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-purple-600/70 rounded-xl cursor-pointer bg-[#07040d] hover:bg-purple-950/30 transition px-3 text-center"
+                >
+                  <i
+                    class="fa-solid fa-cloud-arrow-up text-3xl text-purple-400 mb-2"
+                  ></i>
+                  <span
+                    id="selected-file-name"
+                    class="text-xs sm:text-sm text-purple-200 font-semibold"
+                    >اضغط هنا لفتح المعرض واختيار فيديو</span
+                  >
+                  <span class="text-[11px] text-gray-400 mt-1"
+                    >MP4, MOV, WebM</span
+                  >
+                  <input
+                    id="video-file-input"
+                    type="file"
+                    accept="video/*"
+                    class="hidden"
+                    onchange="handleVideoFileSelect(this)"
+                  />
+                </label>
+              </div>
+
+              <div id="video-link-input-box" class="hidden">
+                <label class="block text-xs text-purple-300 mb-1"
+                  >رابط يوتيوب أو رابط مباشر</label
+                >
+                <input
+                  type="url"
+                  id="video-url"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  class="w-full bg-[#07040d] border border-purple-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400"
+                />
+              </div>
+
+              <div id="upload-progress-container" class="hidden space-y-1">
+                <div class="flex justify-between text-xs text-purple-300">
+                  <span>جاري رفع الفيديو من المعرض...</span>
+                  <span id="upload-progress-text">0%</span>
+                </div>
+                <div
+                  class="w-full bg-[#07040d] rounded-full h-2.5 border border-purple-800"
+                >
+                  <div
+                    id="upload-progress-bar"
+                    class="bg-gradient-to-r from-purple-600 to-fuchsia-500 h-2.5 rounded-full transition-all"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="btn-submit-video"
+                class="w-full btn-neon rounded-xl font-bold py-3 text-sm sm:text-base text-white"
+              >
+                نشر الفيديو الآن <i class="fa-solid fa-upload mr-1"></i>
+              </button>
+            </form>
+          </div>
+
+          <div
+            id="videos-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
+          ></div>
+        </section>
+
+        <!-- 4. لوحة تحكم الأدمن -->
+        <section id="section-admin-panel" class="hidden space-y-6">
+          <div
+            class="bg-gradient-to-r from-amber-950/60 to-purple-950/60 border border-amber-500/40 p-4 sm:p-5 rounded-2xl"
+          >
+            <h2 class="text-xl sm:text-2xl font-black text-amber-300">
+              <i class="fa-solid fa-crown ml-2"></i> لوحة تحكم الإدارة العليا -
+              clan IMC
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1">
+              يمكنك من هنا منح صلاحية الأدمن لأي شخص عبر بريده الإلكتروني،
+              وتعديل إعلانات الكلان، وإدارة الأعضاء.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              class="bg-[#10091c] p-4 sm:p-5 rounded-2xl neon-border space-y-4"
+            >
+              <h3
+                class="text-base sm:text-lg font-bold text-purple-300 border-b border-purple-900 pb-2"
+              >
+                <i class="fa-solid fa-user-shield ml-1"></i> منح صلاحية الأدمن
+                لشخص آخر
+              </h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                الأدمن الأساسي الوحيد هو:
+                <span class="text-amber-400 font-mono"
+                  >anasayman3777@gmail.com</span
+                >. أي بريد تضيفه هنا سيحصل على صلاحية الأدمن عند تسجيل دخوله
+                بجوجل.
+              </p>
+              <form
+                onsubmit="grantAdminByEmail(event)"
+                class="flex flex-col sm:flex-row gap-2"
+              >
+                <input
+                  type="email"
+                  id="new-admin-email"
+                  required
+                  placeholder="أدخل Gmail الشخص المراد ترقيته..."
+                  class="flex-1 bg-[#07040d] border border-purple-800 rounded-xl px-4 py-2.5 text-sm text-white text-left"
+                  dir="ltr"
+                />
+                <button
+                  type="submit"
+                  class="btn-neon px-5 py-2.5 rounded-xl font-bold text-sm shrink-0"
+                >
+                  ترقية لأدمن
+                </button>
+              </form>
+
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-gray-300 mb-2">
+                  قائمة الأدمن الحاليين:
+                </h4>
+                <ul id="admins-list" class="space-y-2"></ul>
+              </div>
+            </div>
+
+            <div
+              class="bg-[#10091c] p-4 sm:p-5 rounded-2xl neon-border space-y-4"
+            >
+              <h3
+                class="text-base sm:text-lg font-bold text-purple-300 border-b border-purple-900 pb-2"
+              >
+                <i class="fa-solid fa-bullhorn ml-1"></i> تحديث إعلان الكلان
+              </h3>
+              <form
+                onsubmit="updateAnnouncement(event)"
+                class="flex flex-col sm:flex-row gap-2"
+              >
+                <input
+                  type="text"
+                  id="announcement-input"
+                  required
+                  placeholder="اكتب نص الإعلان الجديد..."
+                  class="flex-1 bg-[#07040d] border border-purple-800 rounded-xl px-4 py-2.5 text-sm text-white"
+                />
+                <button
+                  type="submit"
+                  class="btn-neon px-5 py-2.5 rounded-xl font-bold text-sm shrink-0"
+                >
+                  تحديث
+                </button>
+              </form>
+
+              <h3
+                class="text-base sm:text-lg font-bold text-purple-300 border-b border-purple-900 pb-2 pt-2"
+              >
+                <i class="fa-solid fa-users-gear ml-1"></i> التحكم في الأعضاء
+                (طرد / حظر)
+              </h3>
+              <div
+                id="admin-users-manage"
+                class="max-h-60 overflow-y-auto space-y-2"
+              ></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= بانر الإشعارات الفورية ================= -->
+    <div
+      id="in-app-toast"
+      class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:w-96 z-50 cursor-pointer bg-[#160a29] border border-purple-400 shadow-[0_0_25px_rgba(157,0,255,0.75)] rounded-2xl p-4 text-right transition-all"
+    >
+      <div class="flex items-start gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-purple-700/60 flex items-center justify-center shrink-0"
+        >
+          <i class="fa-solid fa-bell text-amber-300 animate-bounce"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span
+              id="toast-title"
+              class="font-bold text-sm text-purple-200 truncate"
+              >رسالة جديدة</span
+            >
+            <button
+              onclick="
+                event.stopPropagation();
+                hideToast();
+              "
+              class="text-gray-400 hover:text-white text-xs"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <p id="toast-body" class="text-xs text-white mt-1 break-words"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Firebase SDK & المنطق البرمجي الكامل ================= -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getAuth,
+        signInWithPopup,
+        GoogleAuthProvider,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        getDoc,
+        addDoc,
+        deleteDoc,
+        onSnapshot,
+        query,
+        orderBy,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      import {
+        getStorage,
+        ref,
+        uploadBytesResumable,
+        getDownloadURL,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+      import {
+        getMessaging,
+        getToken,
+        onMessage,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+
+      const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT.appspot.com",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID",
+      };
+
+      const CLAN_SECRET_PASS = "14777758";
+      const SUPER_ADMIN_EMAIL = "anasayman3777@gmail.com";
+      const VAPID_PUBLIC_KEY =
+        "BJUC4xppr64OXAnY6t6eXCRVg5W7Ob2NTVdKQt6CIeitDAHesVRGuVjgDmgW9b7_mbzHL5OtYTavOtJj9mOoWJE";
+
+      let app,
+        auth,
+        db,
+        storage,
+        messaging = null,
+        isFirebaseReady = false;
+      try {
+        if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+          app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          storage = getStorage(app);
+          messaging = getMessaging(app);
+          isFirebaseReady = true;
+        }
+      } catch (e) {
+        console.warn("Firebase running in local preview mode:", e);
+      }
+
+      let currentUser = null;
+      let connectedPlayerGmail = null; // { uid, email, displayName }
+      let selectedPrivateTarget = null;
+      let currentSection = "public-chat";
+      let videoUploadMode = "gallery";
+      let allUsersCache = [];
+      let adminEmailsList = [SUPER_ADMIN_EMAIL];
+      let unreadPrivateMap = {};
+      let isInitialPublicLoad = true;
+      let listenedRooms = {};
+
+      let localStore = {
+        users: [],
+        publicMsgs: [],
+        privateMsgs: [],
+        videos: [
+          {
+            id: "v1",
+            title: "أقوى لقطات كلان IMC - جلد المستودع",
+            url: "https://www.youtube.com/watch?v=u1SA0-f010s",
+            author: "IMC Leader",
+          },
+        ],
+        announcement:
+          "مرحباً بكم في الموقع الرسمي لكلان IMC! التجمع اليومي الساعة 9 مساءً.",
+      };
+
+      function playNotificationSound() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (_) {}
+      }
+
+      function triggerMessageNotification(title, body, onClickCallback) {
+        playNotificationSound();
+        const toast = document.getElementById("in-app-toast");
+        document.getElementById("toast-title").textContent = title;
+        document.getElementById("toast-body").textContent = body;
+        toast.classList.remove("hidden");
+
+        toast.onclick = () => {
+          hideToast();
+          if (typeof onClickCallback === "function") onClickCallback();
+        };
+
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(hideToast, 4500);
+
+        if (
+          "Notification" in window &&
+          Notification.permission === "granted" &&
+          document.hidden
+        ) {
+          const n = new Notification(title, {
+            body: body,
+            icon: "https://cdn-icons-png.flaticon.com/512/1827/1827370.png",
+          });
+          n.onclick = () => {
+            window.focus();
+            if (typeof onClickCallback === "function") onClickCallback();
+          };
+        }
+      }
+
+      window.hideToast = () => {
+        document.getElementById("in-app-toast").classList.add("hidden");
+      };
+
+      window.requestNotifManually = async () => {
+        if (!("Notification" in window)) {
+          alert("متصفحك لا يدعم إشعارات الويب.");
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          await setupPushNotifications(currentUser?.id);
+          triggerMessageNotification(
+            "clan IMC",
+            "✅ تم تفعيل إشعارات الرسائل بنجاح!",
+          );
+        } else {
+          alert("تم رفض إذن الإشعارات من إعدادات المتصفح.");
+        }
+      };
+
+      async function setupPushNotifications(userId) {
+        if (!("Notification" in window)) return;
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") return;
+
+        const notifBtn = document.getElementById("btn-enable-notif");
+        if (notifBtn)
+          notifBtn.classList.add("border-green-500", "text-green-300");
+
+        if (isFirebaseReady && messaging && "serviceWorker" in navigator) {
+          try {
+            const registration = await navigator.serviceWorker.register(
+              "./firebase-messaging-sw.js",
+            );
+            const token = await getToken(messaging, {
+              vapidKey: VAPID_PUBLIC_KEY,
+              serviceWorkerRegistration: registration,
+            });
+
+            if (token && userId) {
+              await setDoc(
+                doc(db, "users", userId),
+                { fcmToken: token },
+                { merge: true },
+              );
+            }
+
+            onMessage(messaging, (payload) => {
+              const title =
+                payload.notification?.title || "إشعار جديد - clan IMC";
+              const body = payload.notification?.body || "وصلك إشعار جديد.";
+              triggerMessageNotification(title, body);
+            });
+          } catch (err) {
+            console.warn("FCM setup note:", err);
+          }
+        }
+      }
+
+      function updateUnreadBadges() {
+        const totalUnread = Object.values(unreadPrivateMap).reduce(
+          (sum, count) => sum + count,
+          0,
+        );
+        const badgeTotal = document.getElementById("badge-private-total");
+        if (totalUnread > 0) {
+          badgeTotal.textContent = totalUnread;
+          badgeTotal.classList.remove("hidden");
+        } else {
+          badgeTotal.classList.add("hidden");
+        }
+        renderUsersLists(allUsersCache);
+      }
+
+      window.switchAuthTab = (tab) => {
+        const playerForm = document.getElementById("player-login-form");
+        const adminBox = document.getElementById("admin-login-box");
+        const tabPlayer = document.getElementById("tab-player");
+        const tabAdmin = document.getElementById("tab-admin");
+        document.getElementById("auth-error").classList.add("hidden");
+
+        if (tab === "player") {
+          playerForm.classList.remove("hidden");
+          adminBox.classList.add("hidden");
+          tabPlayer.className =
+            "py-2 rounded-lg font-bold text-xs sm:text-sm bg-purple-700 text-white transition";
+          tabAdmin.className =
+            "py-2 rounded-lg font-bold text-xs sm:text-sm text-gray-400 hover:text-white transition";
+        } else {
+          playerForm.classList.add("hidden");
+          adminBox.classList.remove("hidden");
+          tabAdmin.className =
+            "py-2 rounded-lg font-bold text-xs sm:text-sm bg-purple-700 text-white transition";
+          tabPlayer.className =
+            "py-2 rounded-lg font-bold text-xs sm:text-sm text-gray-400 hover:text-white transition";
+        }
+      };
+
+      function showAuthError(msg) {
+        const err = document.getElementById("auth-error");
+        err.textContent = msg;
+        err.classList.remove("hidden");
+      }
+
+      // ربط Gmail للاعب العادي
+      window.connectPlayerGmail = async () => {
+        document.getElementById("auth-error").classList.add("hidden");
+        if (!isFirebaseReady) {
+          const gmailInput = prompt(
+            "أدخل بريد Gmail الخاص باللاعب للتجربة:",
+            "player.imc@gmail.com",
+          );
+          if (!gmailInput || !gmailInput.includes("@")) return;
+          const cleanMail = gmailInput.trim().toLowerCase();
+          connectedPlayerGmail = {
+            uid: "player_gmail_" + cleanMail.replace(/[^a-z0-9]/g, "_"),
+            email: cleanMail,
+            displayName: cleanMail.split("@")[0],
+          };
+          document.getElementById("player-gmail-status").textContent =
+            cleanMail;
+          document
+            .getElementById("player-gmail-status")
+            .classList.replace("text-gray-400", "text-green-400");
+          return;
+        }
+
+        try {
+          const provider = new GoogleAuthProvider();
+          const result = await signInWithPopup(auth, provider);
+          connectedPlayerGmail = {
+            uid: result.user.uid,
+            email: (result.user.email || "").toLowerCase(),
+            displayName: result.user.displayName || "",
+          };
+          document.getElementById("player-gmail-status").textContent =
+            connectedPlayerGmail.email;
+          document
+            .getElementById("player-gmail-status")
+            .classList.replace("text-gray-400", "text-green-400");
+        } catch (error) {
+          showAuthError("تعذر ربط حساب Gmail: " + error.message);
+        }
+      };
+
+      // 1. دخول اللاعب بعد ربط Gmail + اسم اللاعب + كلمة السر 14777758
+      window.handlePlayerLogin = async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("player-name").value.trim();
+        const pass = document.getElementById("clan-password").value.trim();
+
+        if (!connectedPlayerGmail || !connectedPlayerGmail.email) {
+          showAuthError(
+            "⚠️ يجب أولاً تسجيل الدخول / ربط حساب Gmail الخاص بك كـ لاعب.",
+          );
+          return;
+        }
+
+        if (pass !== CLAN_SECRET_PASS) {
+          showAuthError(
+            "❌ كلمة سر الكلان غير صحيحة! تواصل مع الأدمن للحصول على الكود.",
+          );
+          return;
+        }
+
+        // اللاعب العادي لا يأخذ صلاحية الأدمن من تبويب دخول اللاعبين
+        currentUser = {
+          id: connectedPlayerGmail.uid,
+          name: name,
+          email: connectedPlayerGmail.email,
+          isAdmin: false,
+          isSuperAdmin: false,
+        };
+
+        if (isFirebaseReady) {
+          (console.log(currentUser), {});
+          const userRef = doc(db, "users", currentUser.id);
+          const snap = await getDoc(userRef);
+          if (snap.exists() && snap.data().banned) {
+            showAuthError("🚫 تم حظرك من دخول موقع الكلان بواسطة الأدمن.");
+            return;
+          }
+          await setDoc(
+            userRef,
+            {
+              name: currentUser.name,
+              email: currentUser.email,
+              isAdmin: false,
+              lastSeen: serverTimestamp(),
+            },
+            { merge: true },
+          );
+        } else {
+          if (!localStore.users.find((u) => u.id === currentUser.id)) {
+            localStore.users.push(currentUser);
+          }
+        }
+
+        enterApp();
+      };
+
+      // 2. دخول الأدمن عبر Gmail
+      window.handleGoogleAdminLogin = async () => {
+        if (!isFirebaseReady) {
+          const testEmail = prompt(
+            "أدخل بريد Gmail الخاص بك للتجربة:",
+            SUPER_ADMIN_EMAIL,
+          );
+          if (!testEmail) return;
+          const cleanEmail = testEmail.trim().toLowerCase();
+
+          if (
+            cleanEmail !== SUPER_ADMIN_EMAIL &&
+            !adminEmailsList.includes(cleanEmail)
+          ) {
+            showAuthError(
+              "⛔ هذا البريد الإلكتروني غير مصرح له بصلاحيات الأدمن! الأدمن الرئيسي هو فقط: " +
+                SUPER_ADMIN_EMAIL,
+            );
+            return;
+          }
+
+          currentUser = {
+            id: "admin_" + cleanEmail,
+            name:
+              cleanEmail === SUPER_ADMIN_EMAIL
+                ? "الأدمن الرئيسي (IMC)"
+                : cleanEmail.split("@")[0],
+            email: cleanEmail,
+            isAdmin: true,
+            isSuperAdmin: cleanEmail === SUPER_ADMIN_EMAIL,
+          };
+          if (!localStore.users.find((u) => u.id === currentUser.id))
+            localStore.users.push(currentUser);
+          enterApp();
+          return;
+        }
+
+        try {
+          const provider = new GoogleAuthProvider();
+          const result = await signInWithPopup(auth, provider);
+          const email = result.user.email.toLowerCase();
+
+          const adminDoc = await getDoc(doc(db, "admins", email));
+          const isAuthorizedAdmin =
+            email === SUPER_ADMIN_EMAIL || adminDoc.exists();
+
+          if (!isAuthorizedAdmin) {
+            await signOut(auth);
+            showAuthError(
+              "⛔ عذراً، بريدك (" +
+                email +
+                ") لا يملك صلاحية الأدمن. يجب أن يمنحك الأدمن الرئيسي الصلاحية أولاً.",
+            );
+            return;
+          }
+
+          if (email === SUPER_ADMIN_EMAIL) {
+            await setDoc(
+              doc(db, "admins", SUPER_ADMIN_EMAIL),
+              { email: SUPER_ADMIN_EMAIL, role: "super_admin" },
+              { merge: true },
+            );
+          }
+
+          currentUser = {
+            id: result.user.uid,
+            name: result.user.displayName || "IMC Admin",
+            email: email,
+            isAdmin: true,
+            isSuperAdmin: email === SUPER_ADMIN_EMAIL,
+          };
+
+          await setDoc(
+            doc(db, "users", currentUser.id),
+            {
+              name: currentUser.name,
+              email: email,
+              isAdmin: true,
+              lastSeen: serverTimestamp(),
+            },
+            { merge: true },
+          );
+
+          enterApp();
+        } catch (error) {
+          showAuthError("حدث خطأ أثناء تسجيل الدخول بجوجل: " + error.message);
+        }
+      };
+
+      function enterApp() {
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("main-app").classList.remove("hidden");
+
+        document.getElementById("current-user-name").textContent =
+          currentUser.name;
+        document.getElementById("current-user-sub").textContent =
+          currentUser.email ? currentUser.email : "عضو كلان IMC";
+
+        if (currentUser.isAdmin) {
+          document
+            .getElementById("current-user-badge")
+            .classList.remove("hidden");
+          document.getElementById("nav-admin-panel").classList.remove("hidden");
+          document
+            .getElementById("btn-open-add-video")
+            .classList.remove("hidden");
+        } else {
+          document.getElementById("current-user-badge").classList.add("hidden");
+          document.getElementById("nav-admin-panel").classList.add("hidden");
+          document.getElementById("btn-open-add-video").classList.add("hidden");
+        }
+
+        setupPushNotifications(currentUser.id);
+        initRealtimeListeners();
+      }
+
+      window.logout = async () => {
+        if (isFirebaseReady) await signOut(auth);
+        currentUser = null;
+        connectedPlayerGmail = null;
+        location.reload();
+      };
+
+      window.showSection = (sec) => {
+        currentSection = sec;
+        ["public-chat", "private-chat", "videos", "admin-panel"].forEach(
+          (s) => {
+            document.getElementById("section-" + s).classList.add("hidden");
+            const btn = document.getElementById("nav-" + s);
+            if (btn && s !== "admin-panel") {
+              btn.className =
+                "nav-btn bg-[#140b24] text-gray-300 hover:text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5";
+            }
+          },
+        );
+        document.getElementById("section-" + sec).classList.remove("hidden");
+        const activeBtn = document.getElementById("nav-" + sec);
+        if (activeBtn && sec !== "admin-panel") {
+          activeBtn.className =
+            "nav-btn bg-purple-700 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5";
+        }
+
+        if (sec === "public-chat") {
+          document
+            .getElementById("badge-public-unread")
+            .classList.add("hidden");
+        }
+      };
+
+      function initRealtimeListeners() {
+        if (isFirebaseReady) {
+          onSnapshot(doc(db, "settings", "clan"), (snap) => {
+            if (snap.exists() && snap.data().announcement) {
+              document.getElementById("clan-announcement-text").textContent =
+                snap.data().announcement;
+            }
+          });
+
+          onSnapshot(collection(db, "users"), (snap) => {
+            const users = [];
+            snap.forEach((d) => {
+              const uData = { id: d.id, ...d.data() };
+              users.push(uData);
+              if (uData.id !== currentUser.id && !uData.banned) {
+                attachPrivateRoomNotificationListener(uData.id, uData.name);
+              }
+            });
+            allUsersCache = users;
+            renderUsersLists(users);
+          });
+
+          onSnapshot(collection(db, "admins"), (snap) => {
+            const admins = [SUPER_ADMIN_EMAIL];
+            snap.forEach((d) => {
+              if (!admins.includes(d.id)) admins.push(d.id);
+            });
+            renderAdminsList(admins);
+          });
+
+          const qPub = query(
+            collection(db, "public_messages"),
+            orderBy("createdAt", "asc"),
+          );
+          onSnapshot(qPub, (snap) => {
+            const msgs = [];
+            snap.forEach((d) => msgs.push({ id: d.id, ...d.data() }));
+
+            if (!isInitialPublicLoad) {
+              snap.docChanges().forEach((change) => {
+                if (change.type === "added") {
+                  const m = change.doc.data();
+                  if (
+                    m.senderId !== currentUser.id &&
+                    (currentSection !== "public-chat" || document.hidden)
+                  ) {
+                    document
+                      .getElementById("badge-public-unread")
+                      .classList.remove("hidden");
+                    triggerMessageNotification(
+                      `الشات العام - ${m.senderName}`,
+                      m.text,
+                      () => showSection("public-chat"),
+                    );
+                  }
+                }
+              });
+            }
+            isInitialPublicLoad = false;
+            renderPublicMessages(msgs);
+          });
+
+          const qVid = query(
+            collection(db, "videos"),
+            orderBy("createdAt", "desc"),
+          );
+          onSnapshot(qVid, (snap) => {
+            const vids = [];
+            snap.forEach((d) => vids.push({ id: d.id, ...d.data() }));
+            renderVideos(vids);
+          });
+        } else {
+          allUsersCache = localStore.users;
+          renderUsersLists(localStore.users);
+          renderAdminsList(adminEmailsList);
+          renderPublicMessages(localStore.publicMsgs);
+          renderVideos(localStore.videos);
+        }
+      }
+
+      function attachPrivateRoomNotificationListener(otherId, otherName) {
+        const roomId = [currentUser.id, otherId].sort().join("__");
+        if (listenedRooms[roomId]) return;
+        listenedRooms[roomId] = true;
+
+        let initialBatch = true;
+        const qRoom = query(
+          collection(db, "private_chats", roomId, "messages"),
+          orderBy("createdAt", "asc"),
+        );
+        onSnapshot(qRoom, (snap) => {
+          if (initialBatch) {
+            initialBatch = false;
+            return;
+          }
+          snap.docChanges().forEach((change) => {
+            if (change.type === "added") {
+              const msg = change.doc.data();
+              const isCurrentlyChattingWithSender =
+                currentSection === "private-chat" &&
+                selectedPrivateTarget &&
+                selectedPrivateTarget.id === msg.senderId &&
+                !document.hidden;
+
+              if (
+                msg.senderId !== currentUser.id &&
+                !isCurrentlyChattingWithSender
+              ) {
+                unreadPrivateMap[msg.senderId] =
+                  (unreadPrivateMap[msg.senderId] || 0) + 1;
+                updateUnreadBadges();
+                triggerMessageNotification(
+                  `رسالة خاصة من ${msg.senderName}`,
+                  msg.text,
+                  () => {
+                    showSection("private-chat");
+                    openPrivateChat(msg.senderId, msg.senderName);
+                  },
+                );
+              }
+            }
+          });
+        });
+      }
+
+      function renderUsersLists(users) {
+        const activeUsers = users.filter((u) => !u.banned);
+        document.getElementById("members-count").textContent =
+          activeUsers.length;
+
+        const onlineEl = document.getElementById("online-users-list");
+        const privEl = document.getElementById("private-users-list");
+        const adminManageEl = document.getElementById("admin-users-manage");
+
+        onlineEl.innerHTML = "";
+        privEl.innerHTML = "";
+        adminManageEl.innerHTML = "";
+
+        activeUsers.forEach((u) => {
+          const badge = u.isAdmin
+            ? `<span class="text-[10px] bg-amber-500 text-black font-black px-1.5 py-0.5 rounded mr-1">ADMIN</span>`
+            : "";
+
+          onlineEl.innerHTML += `
+          <div class="flex items-center justify-between bg-[#07040d] p-2.5 rounded-xl border border-purple-900/40">
+            <div class="flex items-center gap-2 truncate">
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80] shrink-0"></span>
+              <span class="text-xs sm:text-sm font-semibold truncate">${u.name} ${badge}</span>
+            </div>
+          </div>`;
+
+          if (u.id !== currentUser.id) {
+            const unreadCount = unreadPrivateMap[u.id] || 0;
+            const unreadBadge =
+              unreadCount > 0
+                ? `<span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full ml-1">${unreadCount}</span>`
+                : "";
+
+            privEl.innerHTML += `
+            <button onclick="openPrivateChat('${u.id}', '${u.name}')" class="w-full text-right flex items-center justify-between bg-[#07040d] hover:bg-purple-900/30 p-2.5 sm:p-3 rounded-xl border border-purple-900/40 transition">
+              <span class="text-xs sm:text-sm font-bold text-white truncate">${u.name} ${badge}</span>
+              <div class="flex items-center shrink-0">
+                ${unreadBadge}
+                <i class="fa-solid fa-chevron-left text-purple-400 text-xs"></i>
+              </div>
+            </button>`;
+          }
+
+          if (
+            currentUser.isAdmin &&
+            u.email !== SUPER_ADMIN_EMAIL &&
+            u.id !== currentUser.id
+          ) {
+            adminManageEl.innerHTML += `
+            <div class="flex items-center justify-between bg-[#07040d] p-2.5 rounded-xl border border-purple-900/40 gap-2">
+              <span class="text-xs sm:text-sm truncate">${u.name} ${badge}</span>
+              <button onclick="banUser('${u.id}')" class="bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white px-3 py-1 rounded-lg text-xs font-bold transition shrink-0">
+                حظر وطرد
+              </button>
+            </div>`;
+          }
+        });
+      }
+
+      window.sendPublicMessage = async (e) => {
+        e.preventDefault();
+        const input = document.getElementById("public-msg-input");
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+
+        const msgData = {
+          senderId: currentUser.id,
+          senderName: currentUser.name,
+          isAdmin: currentUser.isAdmin,
+          text: text,
+          createdAt: isFirebaseReady
+            ? serverTimestamp()
+            : new Date().toLocaleTimeString("ar-EG", {
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+        };
+
+        if (isFirebaseReady) {
+          await addDoc(collection(db, "public_messages"), msgData);
+        } else {
+          msgData.id = "m_" + Date.now();
+          localStore.publicMsgs.push(msgData);
+          renderPublicMessages(localStore.publicMsgs);
+        }
+      };
+
+      function renderPublicMessages(msgs) {
+        const box = document.getElementById("public-messages");
+        box.innerHTML = msgs
+          .map((m) => {
+            const isMe = m.senderId === currentUser.id;
+            const adminTag = m.isAdmin
+              ? `<span class="bg-amber-500 text-black text-[10px] font-black px-1.5 rounded mr-1">ADMIN</span>`
+              : "";
+            const delBtn = currentUser.isAdmin
+              ? `<button onclick="deletePublicMsg('${m.id}')" class="text-red-400 hover:text-red-300 text-xs mr-2" title="حذف الرسالة"><i class="fa-solid fa-trash"></i></button>`
+              : "";
+            return `
+          <div class="flex flex-col ${isMe ? "items-start" : "items-end"}">
+            <div class="max-w-[85%] sm:max-w-[80%] rounded-2xl px-3.5 sm:px-4 py-2.5 ${isMe ? "bg-purple-800/60 border border-purple-500/50" : "bg-[#180d2b] border border-purple-900/50"}">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <span class="text-xs font-bold text-purple-300">${m.senderName} ${adminTag}</span>
+                ${delBtn}
+              </div>
+              <p class="text-xs sm:text-sm text-white break-words">${m.text}</p>
+            </div>
+          </div>`;
+          })
+          .join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      window.openPrivateChat = (targetId, targetName) => {
+        selectedPrivateTarget = { id: targetId, name: targetName };
+        unreadPrivateMap[targetId] = 0;
+        updateUnreadBadges();
+
+        document.getElementById("private-chat-header").innerHTML =
+          `<i class="fa-solid fa-user text-purple-400 ml-1"></i> محادثة خاصة مع: <span class="text-white">${targetName}</span>`;
+        document.getElementById("private-msg-form").classList.remove("hidden");
+
+        const roomId = [currentUser.id, targetId].sort().join("__");
+
+        if (isFirebaseReady) {
+          const qPriv = query(
+            collection(db, "private_chats", roomId, "messages"),
+            orderBy("createdAt", "asc"),
+          );
+          onSnapshot(qPriv, (snap) => {
+            const msgs = [];
+            snap.forEach((d) => msgs.push(d.data()));
+            if (
+              selectedPrivateTarget &&
+              selectedPrivateTarget.id === targetId
+            ) {
+              renderPrivateMessages(msgs);
+            }
+          });
+        } else {
+          const msgs = localStore.privateMsgs.filter(
+            (m) => m.roomId === roomId,
+          );
+          renderPrivateMessages(msgs);
+        }
+      };
+
+      window.sendPrivateMessage = async (e) => {
+        e.preventDefault();
+        if (!selectedPrivateTarget) return;
+        const input = document.getElementById("private-msg-input");
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+
+        const roomId = [currentUser.id, selectedPrivateTarget.id]
+          .sort()
+          .join("__");
+        const msgData = {
+          roomId,
+          senderId: currentUser.id,
+          senderName: currentUser.name,
+          receiverId: selectedPrivateTarget.id,
+          text,
+          createdAt: isFirebaseReady ? serverTimestamp() : Date.now(),
+        };
+
+        if (isFirebaseReady) {
+          await addDoc(
+            collection(db, "private_chats", roomId, "messages"),
+            msgData,
+          );
+        } else {
+          localStore.privateMsgs.push(msgData);
+          renderPrivateMessages(
+            localStore.privateMsgs.filter((m) => m.roomId === roomId),
+          );
+        }
+      };
+
+      function renderPrivateMessages(msgs) {
+        const box = document.getElementById("private-messages");
+        if (msgs.length === 0) {
+          box.innerHTML = `<div class="h-full flex items-center justify-center text-gray-500 text-xs sm:text-sm">ابدأ المحادثة الخاصة الآن...</div>`;
+          return;
+        }
+        box.innerHTML = msgs
+          .map((m) => {
+            const isMe = m.senderId === currentUser.id;
+            return `
+          <div class="flex flex-col ${isMe ? "items-start" : "items-end"}">
+            <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 sm:px-4 py-2.5 ${isMe ? "bg-purple-700 text-white" : "bg-[#1b1030] text-gray-100 border border-purple-800/50"}">
+              <span class="text-[11px] text-purple-200 block mb-0.5">${m.senderName}</span>
+              <p class="text-xs sm:text-sm">${m.text}</p>
+            </div>
+          </div>`;
+          })
+          .join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      window.toggleAddVideoForm = () => {
+        document.getElementById("add-video-box").classList.toggle("hidden");
+      };
+
+      window.switchVideoMode = (mode) => {
+        videoUploadMode = mode;
+        const galleryBox = document.getElementById("video-gallery-input-box");
+        const linkBox = document.getElementById("video-link-input-box");
+        const btnGallery = document.getElementById("mode-gallery-btn");
+        const btnLink = document.getElementById("mode-link-btn");
+
+        if (mode === "gallery") {
+          galleryBox.classList.remove("hidden");
+          linkBox.classList.add("hidden");
+          btnGallery.className =
+            "bg-purple-700 text-white px-3 py-1 rounded-lg text-xs font-bold";
+          btnLink.className =
+            "bg-[#07040d] text-gray-400 px-3 py-1 rounded-lg text-xs font-bold";
+        } else {
+          galleryBox.classList.add("hidden");
+          linkBox.classList.remove("hidden");
+          btnLink.className =
+            "bg-purple-700 text-white px-3 py-1 rounded-lg text-xs font-bold";
+          btnGallery.className =
+            "bg-[#07040d] text-gray-400 px-3 py-1 rounded-lg text-xs font-bold";
+        }
+      };
+
+      window.handleVideoFileSelect = (input) => {
+        const file = input.files[0];
+        const label = document.getElementById("selected-file-name");
+        if (file) {
+          const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+          label.textContent = `تم اختيار: ${file.name} (${sizeMB} MB)`;
+        } else {
+          label.textContent = "اضغط هنا لفتح المعرض واختيار فيديو";
+        }
+      };
+
+      function getEmbedUrl(url) {
+        const ytMatch = url.match(
+          /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/,
+        );
+        if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+        return null;
+      }
+
+      window.addNewVideo = async (e) => {
+        e.preventDefault();
+        if (!currentUser.isAdmin) return;
+
+        const title = document.getElementById("video-title").value.trim();
+        const submitBtn = document.getElementById("btn-submit-video");
+
+        if (videoUploadMode === "gallery") {
+          const fileInput = document.getElementById("video-file-input");
+          const file = fileInput.files[0];
+          if (!file) {
+            alert("⚠️ من فضلك اختر فيديو من المعرض أولاً.");
+            return;
+          }
+
+          if (isFirebaseReady && storage) {
+            const progressContainer = document.getElementById(
+              "upload-progress-container",
+            );
+            const progressBar = document.getElementById("upload-progress-bar");
+            const progressText = document.getElementById(
+              "upload-progress-text",
+            );
+
+            progressContainer.classList.remove("hidden");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "جاري الرفع...";
+
+            const storageRef = ref(
+              storage,
+              `clan_videos/${Date.now()}_${file.name}`,
+            );
+            const uploadTask = uploadBytesResumable(storageRef, file);
+
+            uploadTask.on(
+              "state_changed",
+              (snapshot) => {
+                const percent = Math.round(
+                  (snapshot.bytesTransferred / snapshot.totalBytes) * 100,
+                );
+                progressBar.style.width = percent + "%";
+                progressText.textContent = percent + "%";
+              },
+              (error) => {
+                alert("❌ حدث خطأ أثناء رفع الفيديو: " + error.message);
+                progressContainer.classList.add("hidden");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML =
+                  'نشر الفيديو الآن <i class="fa-solid fa-upload mr-1"></i>';
+              },
+              async () => {
+                const downloadURL = await getDownloadURL(
+                  uploadTask.snapshot.ref,
+                );
+                await addDoc(collection(db, "videos"), {
+                  title,
+                  url: downloadURL,
+                  author: currentUser.name,
+                  createdAt: serverTimestamp(),
+                });
+
+                document.getElementById("video-title").value = "";
+                fileInput.value = "";
+                document.getElementById("selected-file-name").textContent =
+                  "اضغط هنا لفتح المعرض واختيار فيديو";
+                progressContainer.classList.add("hidden");
+                progressBar.style.width = "0%";
+                submitBtn.disabled = false;
+                submitBtn.innerHTML =
+                  'نشر الفيديو الآن <i class="fa-solid fa-upload mr-1"></i>';
+                toggleAddVideoForm();
+              },
+            );
+          } else {
+            const localBlobUrl = URL.createObjectURL(file);
+            localStore.videos.unshift({
+              id: "v_" + Date.now(),
+              title,
+              url: localBlobUrl,
+              author: currentUser.name,
+            });
+            renderVideos(localStore.videos);
+            document.getElementById("video-title").value = "";
+            fileInput.value = "";
+            document.getElementById("selected-file-name").textContent =
+              "اضغط هنا لفتح المعرض واختيار فيديو";
+            toggleAddVideoForm();
+          }
+          return;
+        }
+
+        const url = document.getElementById("video-url").value.trim();
+        if (!url) {
+          alert("⚠️ من فضلك أدخل رابط الفيديو.");
+          return;
+        }
+
+        const vidData = {
+          title,
+          url,
+          author: currentUser.name,
+          createdAt: isFirebaseReady ? serverTimestamp() : Date.now(),
+        };
+
+        if (isFirebaseReady) {
+          await addDoc(collection(db, "videos"), vidData);
+        } else {
+          vidData.id = "v_" + Date.now();
+          localStore.videos.unshift(vidData);
+          renderVideos(localStore.videos);
+        }
+        document.getElementById("video-title").value = "";
+        document.getElementById("video-url").value = "";
+        toggleAddVideoForm();
+      };
+
+      function renderVideos(vids) {
+        const grid = document.getElementById("videos-grid");
+        grid.innerHTML = vids
+          .map((v) => {
+            const embed = getEmbedUrl(v.url);
+            const playerHtml = embed
+              ? `<iframe class="w-full h-52 rounded-t-2xl" src="${embed}" frameborder="0" allowfullscreen></iframe>`
+              : `<video class="w-full h-52 rounded-t-2xl bg-black object-cover" controls playsinline preload="metadata" src="${v.url}"></video>`;
+            const delBtn = currentUser.isAdmin
+              ? `<button onclick="deleteVideo('${v.id}')" class="text-red-400 hover:text-red-300 text-xs font-bold"><i class="fa-solid fa-trash ml-1"></i>حذف</button>`
+              : "";
+
+            return `
+          <div class="bg-[#10091c] rounded-2xl neon-border overflow-hidden flex flex-col">
+            ${playerHtml}
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <h4 class="font-bold text-sm sm:text-base text-white mb-2">${v.title}</h4>
+              <div class="flex items-center justify-between text-xs text-purple-300 pt-2 border-t border-purple-900/50">
+                <span><i class="fa-solid fa-user-ninja ml-1"></i> ${v.author}</span>
+                ${delBtn}
+              </div>
+            </div>
+          </div>`;
+          })
+          .join("");
+      }
+
+      window.grantAdminByEmail = async (e) => {
+        e.preventDefault();
+        if (!currentUser.isAdmin) return;
+        const emailInput = document.getElementById("new-admin-email");
+        const email = emailInput.value.trim().toLowerCase();
+        if (!email) return;
+
+        if (isFirebaseReady) {
+          await setDoc(doc(db, "admins", email), {
+            email: email,
+            grantedBy: currentUser.email,
+            grantedAt: serverTimestamp(),
+          });
+        } else {
+          if (!adminEmailsList.includes(email)) adminEmailsList.push(email);
+          renderAdminsList(adminEmailsList);
+        }
+        emailInput.value = "";
+        alert("✅ تم منح صلاحية الأدمن للبريد: " + email);
+      };
+
+      window.revokeAdmin = async (email) => {
+        if (!currentUser.isAdmin || email === SUPER_ADMIN_EMAIL) return;
+        if (isFirebaseReady) {
+          await deleteDoc(doc(db, "admins", email));
+        } else {
+          adminEmailsList = adminEmailsList.filter((a) => a !== email);
+          renderAdminsList(adminEmailsList);
+        }
+      };
+
+      function renderAdminsList(admins) {
+        const list = document.getElementById("admins-list");
+        list.innerHTML = admins
+          .map((email) => {
+            const isOwner = email === SUPER_ADMIN_EMAIL;
+            return `
+          <li class="flex items-center justify-between bg-[#07040d] px-3 py-2 rounded-xl border border-purple-900/50 text-xs sm:text-sm gap-2">
+            <span class="font-mono text-purple-200 truncate" dir="ltr">${email}</span>
+            ${
+              isOwner
+                ? `<span class="text-[10px] sm:text-[11px] bg-amber-500 text-black font-black px-2 py-0.5 rounded shrink-0">المالك الأساسي</span>`
+                : `<button onclick="revokeAdmin('${email}')" class="text-red-400 hover:text-red-300 text-xs font-bold shrink-0">سحب الأدمن</button>`
+            }
+          </li>`;
+          })
+          .join("");
+      }
+
+      window.updateAnnouncement = async (e) => {
+        e.preventDefault();
+        if (!currentUser.isAdmin) return;
+        const text = document.getElementById("announcement-input").value.trim();
+        if (!text) return;
+
+        if (isFirebaseReady) {
+          await setDoc(
+            doc(db, "settings", "clan"),
+            { announcement: text },
+            { merge: true },
+          );
+        } else {
+          document.getElementById("clan-announcement-text").textContent = text;
+        }
+        document.getElementById("announcement-input").value = "";
+      };
+
+      window.deletePublicMsg = async (id) => {
+        if (!currentUser.isAdmin) return;
+        if (isFirebaseReady) {
+          await deleteDoc(doc(db, "public_messages", id));
+        } else {
+          localStore.publicMsgs = localStore.publicMsgs.filter(
+            (m) => m.id !== id,
+          );
+          renderPublicMessages(localStore.publicMsgs);
+        }
+      };
+
+      window.deleteVideo = async (id) => {
+        if (!currentUser.isAdmin) return;
+        if (isFirebaseReady) {
+          await deleteDoc(doc(db, "videos", id));
+        } else {
+          localStore.videos = localStore.videos.filter((v) => v.id !== id);
+          renderVideos(localStore.videos);
+        }
+      };
+
+      window.banUser = async (userId) => {
+        if (!currentUser.isAdmin) return;
+        if (isFirebaseReady) {
+          await setDoc(
+            doc(db, "users", userId),
+            { banned: true },
+            { merge: true },
+          );
+        } else {
+          localStore.users = localStore.users.filter((u) => u.id !== userId);
+          renderUsersLists(localStore.users);
+        }
+      };
+    </script>
+  </body>
+</html>
